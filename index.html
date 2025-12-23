@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP Calculator | Premium Investment Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>SIP <span>Calculator</span></h1>
+            <p>Plan your wealth growth with step-up precision</p>
+        </header>
+
+        <main class="calculator-grid">
+            <section class="input-panel card">
+                <div class="input-group">
+                    <label for="monthlySip">Monthly SIP Amount</label>
+                    <input type="number" id="monthlySip" value="10000" min="500">
+                    <input type="range" id="monthlySipRange" min="500" max="100000" step="500" value="10000">
+                </div>
+
+                <div class="input-group">
+                    <label for="rateOfReturn">Expected Return Rate (%)</label>
+                    <input type="number" id="rateOfReturn" value="12" min="1" max="30">
+                    <input type="range" id="rateOfReturnRange" min="1" max="30" step="0.5" value="12">
+                </div>
+
+                <div class="input-group">
+                    <label for="tenure">Investment Tenure (Years)</label>
+                    <input type="number" id="tenure" value="10" min="1" max="40">
+                    <input type="range" id="tenureRange" min="1" max="40" step="1" value="10">
+                </div>
+
+                <div class="input-group">
+                    <label for="stepUp">Annual SIP Increase (%)</label>
+                    <input type="number" id="stepUp" value="10" min="0" max="50">
+                    <input type="range" id="stepUpRange" min="0" max="50" step="1" value="10">
+                </div>
+
+                <button id="calculateBtn" class="primary-btn">Calculate Wealth</button>
+            </section>
+
+            <section class="results-panel">
+                <div class="summary-cards">
+                    <div class="summary-card card">
+                        <h3>Total Invested</h3>
+                        <p id="totalInvestedDisplay">0</p>
+                    </div>
+                    <div class="summary-card card">
+                        <h3>Total Gains</h3>
+                        <p id="totalGainsDisplay">0</p>
+                    </div>
+                    <div class="summary-card card highlight">
+                        <h3>Maturity Value</h3>
+                        <p id="maturityValueDisplay">0</p>
+                    </div>
+                </div>
+
+                <div class="visuals card">
+                    <div class="chart-container pie-chart-wrap">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="chart-container line-chart-wrap">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <section class="table-section card">
+            <h2>Year-wise Breakdown</h2>
+            <div class="table-responsive">
+                <table id="breakdownTable">
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Monthly SIP</th>
+                            <th>Total Invested</th>
+                            <th>Portfolio Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
